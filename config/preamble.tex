@@ -1,0 +1,73 @@
+% !TeX root = ../main.tex
+% Formatting and macros retained from the supplied template.
+% The sample-only psfrag/PSTricks dependencies were removed.
+\usepackage{a4}
+\usepackage{graphicx}
+\usepackage{amsmath}                     % \boldsymbol{#1}
+\usepackage{amssymb}
+\usepackage{hangcaption}
+\usepackage{fancyheadings}
+\usepackage[subfigure]{tocloft}
+\usepackage{eurosym}
+
+\newenvironment{nscenter}
+ {\parskip=0pt\par\nopagebreak\centering}
+ {\par\noindent\ignorespacesafterend}
+
+\usepackage{tabularx}
+\usepackage{subfigure}
+\newcommand{\mkf}[1]{\mbox{\boldmath $#1$}}
+%-----Textbreite---------------------------------
+\textwidth 16cm
+
+%-----Zeilenabstand-------------------------------
+\renewcommand{\baselinestretch}{1.1}     % 1,1-zeilig
+\renewcommand{\cftdot}{}
+%------Absatzlaenge-------------------------------
+\setlength{\parskip}{1.5ex plus0.5ex minus0.5ex}
+
+%-----Einruecken unterbinden----------------------
+\setlength{\parindent}{0em}
+
+%-----Richtiger Abstand fur Einheiten-------------
+\def\Unit{\hspace{0.25em}}
+
+%-----Definition der Kopfzeile--------------------
+\pagestyle{fancyplain}
+\renewcommand{\sectionmark}[1]{\markboth{Chapter~\thesection.~~#1}{#1}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\ #1}}
+\rhead[\fancyplain{}{\leftmark}]%
+{\fancyplain{\thepage}{\thepage}} \cfoot{} \plainheadrulewidth
+0.4pt
+%% sonst: Overfull \vbox-Warnung wegen fancyheadings-pacakage
+%%  idea of: nic@minster.york.ac.uk (Nick Cropper)
+\makeatletter
+\ifcase \@ptsize \relax % 10pt
+  \addtolength{\headheight}{1\p@}
+\or % 11pt
+  \addtolength{\headheight}{2\p@}
+\or % 12pt
+  \addtolength{\headheight}{3\p@}
+\fi \makeatother
+
+%-----Gleichungs-/Bild-/Tabellennumerierung nach \section's
+\makeatletter
+\renewcommand\theequation{\thesection.\arabic{equation}}
+\renewcommand\thefigure{\thesection.\arabic{figure}}
+\renewcommand\thetable{\thesection.\arabic{table}}
+\@addtoreset{equation}{section} \@addtoreset{figure}{section}
+\@addtoreset{table}{section} \makeatother
+
+%-----N\"{u}tzliche Abk\"{u}rzungen----------------------
+\newcommand{\mr}{\mathrm}
+\newcommand{\bs}[1]{\mbox{$\boldsymbol{#1}$}}
+\newcommand{\degree}[1]{\mbox{$#1^\circ$}}
+
+%\renewcommand{\figurename}{Bild}
+
+%------Stil des Literaturverzeichnisses-----------------------
+% The original alphadin bibliography style is selected in main.tex when enabled.
+
+%-----Aufzaehlunstiefe im Literaturverzeichnis---------------
+\setcounter{tocdepth}{3}
+

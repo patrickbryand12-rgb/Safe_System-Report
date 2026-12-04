@@ -1,0 +1,46 @@
+% !TeX program = pdflatex
+% !TeX encoding = utf8
+% !TeX TXS-program:bibliography = txs:///bibtex
+\documentclass[12pt,fleqn]{article}
+\input{config/preamble}
+\input{config/metadata}
+
+\begin{document}
+\input{frontmatter/title}
+
+\pagenumbering{gobble}
+\input{frontmatter/Versicherung_an_Eides_Statt}
+\clearpage
+\input{frontmatter/Urheberrechtsvereinbarung}
+\clearpage
+
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\input{chapters/introduction}
+\clearpage
+\input{chapters/chapter-1}
+\clearpage
+\input{chapters/chapter-2}
+\clearpage
+\input{chapters/chapter-3}
+\clearpage
+\input{chapters/conclusion}
+\clearpage
+
+% Enable the following block after adding your first real reference to
+% references.bib and citing it with \cite{your-key} in a chapter.
+% Install alphadin.bst through your TeX distribution before enabling it.
+% This is the bibliography style selected by the original template.
+% \markright{References}
+% \addcontentsline{toc}{section}{References}
+% \bibliographystyle{alphadin}
+% \bibliography{references}
+
+\end{document}

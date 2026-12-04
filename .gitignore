@@ -1,0 +1,50 @@
+# Build directories
+/build/
+/out/
+
+# LaTeX-generated files
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.glo
+*.glg
+*.gls
+*.acn
+*.acr
+*.alg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Ignore only document outputs, not PDF/EPS figures.
+/main.pdf
+/main.dvi
+/main.ps
+/arbeit_engl.pdf
+/arbeit_engl.dvi
+/arbeit_engl.ps
+
+# Editor backups, local sessions, and OS files
+*.bak
+*.backup
+*~
+*.swp
+*.txss
+*.txss2
+.DS_Store
+Thumbs.db
