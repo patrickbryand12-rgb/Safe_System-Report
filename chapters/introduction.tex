@@ -7,4 +7,9 @@
 
 A motion-cueing platform (MCP) is a mechanical device consisting of a seat mounted on a chassis with a set of actuators that allows movement in a defined number of degrees of freedom. Motion-cueing platforms are used as simulators to reproduce selected motion cues from vehicles or aircraft in games or simulation software. Nowadays, MCP are also use in automotive research to collect data on human machine interactions under well defined and adjustable driving conditions. At the Chair of Dynamics and Control (SRS) at the University of Duisburg-Essen, a three-degree-of-freedom (3-DOF) motion-cueing platform (MCP) is used to simulate real-world driving conditions. Previous work at the university, documented in two master’s theses, first developed a software interface incorporating a motion-cueing algorithm (MCA) to transmit motion cues from the simulation software to the MCP as roll, pitch, and yaw angles. In a subsequent study, the MCA was further adapted and tested on the same platform. To date, this work has used SCANeR Studio as the simulation software and SimTools as the interface between the simulated environment and the MCP. The aim of this work is to integrate the MCP with the Robot Operating System 2 (ROS 2).  
 
-\subsection{Context of the planned CARLA simulation environment}
+\subsection{Context of the project}
+
+The integration of the MCP in ROS2 is part of a broader effort to develop a multi-user virtual-reality environment for driving simulations using CARLA and Unreal Engine. ROS2 is intended to support communication between the individual components of the system. Within this environment, the MCP should provide physical motion cues alongside the visual experience. Additionally, Virtual Reality headset tracking may also contribute to the development of an enhanced MCA. Integrating the MCP with ROS2 is therefore an important step towards incorporating it into the broader system.
+
+\subsection{Existing MCP Workflow and Limitations} 
+
