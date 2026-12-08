@@ -13,3 +13,26 @@ The integration of the MCP in ROS2 is part of a broader effort to develop a mult
 
 \subsection{Existing MCP Workflow and Limitations} 
 
+In the first master’s thesis on MCP integration \cite{Zhang:2020}, as observed on Figure~\ref{fig:mcp-workflow}, motion data are acquired from SCANeR through the SCANeR API and a dedicated motion-interface software module. The MCA implemented in this module calculates the motion references for the MCP as roll, pitch, and yaw angles, then writes them to a memory-mapped file. A custom SimTools plugin reads this file and passes the references to SimTools, which sends commands to the Arduino board in the platform’s control box. The Arduino then controls the platform’s motors. 
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/SimTools_WF_zhang2020.png}
+	\caption{Workflow of the MCP. \cite{Zhang:2020}}
+	\label{fig:mcp-workflow}
+\end{figure}
+
+Although the workflow provides a complete path from the SCANeR to the MCP motors, it relies on SCANeR interface module, a memory-mapped-file connection and a SimTools plugin. It does not provide a native ROS2 interface to the MCP. Integrating the MCP into ROS2 would therefore require adapting or replacing the platforms side communication layer. 
+
+Lu’s thesis \cite{Lu:2022} retained the integration architecture established by Zhang, including the memory-mapped-file connection, SimTools plugin, and Arduino-based platform controller. Its contribution was to update and optimize the motion-interface software and MCA, and to test the system more extensively. Consequently, the principal software dependencies and limitations relevant to the ROS2 integration of the MCP remained unchanged. 
+
+\subsection{Problem statement and research gap}
+
+The reviewed workflows do not provide a ROS~2-based interface for the MCP. It therefore remains unclear which communication method can transfer the existing MCA's roll, pitch, and yaw outputs from ROS~2 to the platform while meeting its command, timing, and failure-handling requirements. This work addresses this gap by comparing candidate integration methods, selecting a suitable approach, and implementing and testing the resulting ROS~2 interface.
+
+\subsection{Aim and Scope of the project}
+
+The aim of this work is to integrate the existing MCA and MCP into ROS2. Candidate integration methods will be compared, and a suitable method will be selected, implemented, and tested. The work includes integrating the MCA into ROS2 and developing the communication path for its roll, pitch, and yaw references to reach the platform. Testing will consider valid values, platform limits, and error behaviour.
+
+The scope begins with the existing MCA and ends at the MCP. Integrating CARLA, Unreal Engine, and VR headset tracking is outside the scope of this work but they nevertheless provide context for future development and inform the integration choices.
+
+%The remainder of this thesis is structured as follows: Chapter~2 reviews the relevant background and compares candidate integration methods. Chapter~3 presents the design and implementation of the selected method. Chapter~4 describes testing and optimisation. Chapter~5 summarises the work and presents the conclusions.
