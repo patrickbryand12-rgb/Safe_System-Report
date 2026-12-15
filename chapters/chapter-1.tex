@@ -1,6 +1,27 @@
 % !TeX root = ../main.tex
 % !TeX encoding = utf8
-\section{Chapter 1 title}
-\label{sec:chapter-1}
+
+\section{State of the Art}
+\label{sec:state-of-the-art}
 
 % Write this section here. Use one sentence per source line.
+\subsection{OpenXR as a Future Optional VR Interface}
+\label{subsec:openxr-optional-vr-interface}
+
+In the proposed Motion-Cueing Platform (MCP) system, OpenXR is not part of the current implementation.
+It is only considered as a possible future interface for optional VR visualization.
+OpenXR is an open and royalty-free API standard developed by the Khronos Group.
+Its main role is to provide a common interface between the VR application and the XR runtime, so that the application can access device tracking and display functions without relying too much on vendor-specific interfaces~\cite{khronos2026openxrspec}.
+
+If VR visualization is added in the future, the OpenXR plugin could be integrated into the Unreal Engine project used by CARLA.
+The rendered simulation scene could then be displayed on a compatible head-mounted display (HMD), and head tracking could be used to update the virtual camera.
+However, this requires the corresponding plugin, XR runtime, and compatible hardware to be configured, and the compatibility with the specific CARLA and Unreal Engine versions must be verified~\cite{epic2026openxrue, carla2026docs}.
+
+OpenXR does not provide a native ROS 2 communication mechanism.
+If head-tracking data is required by other system components, an additional bridge would be necessary to publish the data through a ROS 2 node.
+This is not required at the current stage, because head tracking is only used for the VR camera inside Unreal Engine.
+OpenXR also does not replace the MCA, provide vehicle dynamics calculations, implement ROS 2 communication, or directly control the motion platform through the SRS UDP API.
+Its frame synchronization also cannot guarantee an end-to-end synchronization among the VR application, CARLA, ROS 2, and the motion platform.
+Therefore, timing and communication delays must be checked separately if the VR path is actually integrated in the future~\cite{khronos2026openxrspec, epic2026openxrue, mattroweeaif2025carla}.
+
+At the current research stage, OpenXR is therefore regarded only as an optional extension for immersive visualization, not as a core component of the motion-control pipeline.
