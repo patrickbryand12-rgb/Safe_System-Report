@@ -6,9 +6,18 @@
 
 % Write this section here. Use one sentence per source line.
 \subsection{Human motion perception}
-Human motion perception describes the ability to perceive the movement and orientation of the body in space. This ability is essential for maintaining balance, coordinating movements, and interacting with the surrounding environment. The perception of self-motion arises from the integration of information provided by several sensory systems, including the vestibular, visual, and proprioceptive systems~\cite{Cullen:2019}. The vestibular system plays a central role in motion perception. It is located in the inner ear and consists of three semicircular canals and two otolith organs, known as the utricle and the saccule. The semicircular canals detect rotational movements of the head in three spatial directions, while the otolith organs respond to linear acceleration and the influence of gravity~\cite{Cullen:2019}.
+\label{subsec:Human motion perception}
 
-The process of vestibular motion detection is based on specialised sensory hair cells. When the head undergoes rotational acceleration, the relative movement of the fluid within the semicircular canals deflects the hair cells. This deflection changes the signals transmitted through the vestibular nerve to the brain. In the otolith organs, linear acceleration or a change in head orientation relative to gravity causes a displacement of the otolith membrane, which similarly stimulates the sensory hair cells. Depending on the direction of deflection, the activity of the corresponding vestibular nerve fibres increases or decreases~\cite{Cullen:2019}. Figure~\ref{fig:semicircula-canal} illustrates this mechanism for rotational head movement.
+Human motion perception describes the ability to perceive the movement and orientation of the body in space. This ability is essential for maintaining balance, coordinating movements, and interacting with the surrounding environment.
+The perception of self-motion arises from the integration of information provided by several sensory systems, including the vestibular, visual, and proprioceptive systems~\cite{Cullen:2019}. The vestibular system plays a central role in motion perception. 
+It is located in the inner ear and consists of three semicircular canals and two otolith organs, known as the utricle and the saccule. 
+The semicircular canals detect rotational movements of the head in three spatial directions, while the otolith organs respond to linear acceleration and the influence of gravity~\cite{Cullen:2019}.
+
+The process of vestibular motion detection is based on specialised sensory hair cells. 
+When the head undergoes rotational acceleration, the relative movement of the fluid within the semicircular canals deflects the hair cells.
+This deflection changes the signals transmitted through the vestibular nerve to the brain. 
+In the otolith organs, linear acceleration or a change in head orientation relative to gravity causes a displacement of the otolith membrane, which similarly stimulates the sensory hair cells. 
+Depending on the direction of deflection, the activity of the corresponding vestibular nerve fibres increases or decreases~\cite{Cullen:2019}. Figure~\ref{fig:semicircula-canal} illustrates this mechanism for rotational head movement.
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=0.8\textwidth]{figures/Semi_circula_canal_Yang2023.png}
@@ -16,7 +25,15 @@ The process of vestibular motion detection is based on specialised sensory hair 
 	\label{fig:semicircula-canal}
 \end{figure}
 
-The understanding of human motion perception provides an important basis for the development of motion cueing algorithms (MCAs). These algorithms aim to reproduce selected motion sensations experienced during real vehicle motion by calculating appropriate motion references for the platform. Since motion platforms have limited ranges of movement, they are generally unable to reproduce the complete motion of a vehicle. MCAs therefore use knowledge of the human vestibular system to generate motion cues within the physical limitations of the platform. One example is tilt coordination, which uses the response of the otolith organs to gravity to reproduce components of sustained linear acceleration through changes in the platform's orientation~\cite{GroenBles:2004,Kraft:2021}. The principles and different approaches used in the development of MCAs are presented in the following subsection.
+The understanding of human motion perception provides an important basis for the development of motion cueing algorithms (MCAs). 
+These algorithms aim to reproduce selected motion sensations experienced during real vehicle motion by calculating appropriate motion references for the platform. 
+Since motion platforms have limited ranges of movement, they are generally unable to reproduce the complete motion of a vehicle. 
+MCAs therefore use knowledge of the human vestibular system to generate motion cues within the physical limitations of the platform. 
+One example is tilt coordination, which uses the response of the otolith organs to gravity to reproduce components of sustained linear acceleration through changes in the platform's orientation~\cite{GroenBles:2004,Kraft:2021}. 
+The principles and different approaches used in the development of MCAs are presented in the following subsection.
+
+\subsection{Motion cueing algorithms}
+\label{subsec:MCA's}
 
 
 
