@@ -17,11 +17,11 @@ The process of vestibular motion detection is based on specialised sensory hair 
 When the head undergoes rotational acceleration, the relative movement of the fluid within the semicircular canals deflects the hair cells.
 This deflection changes the signals transmitted through the vestibular nerve to the brain. 
 In the otolith organs, linear acceleration or a change in head orientation relative to gravity causes a displacement of the otolith membrane, which similarly stimulates the sensory hair cells. 
-Depending on the direction of deflection, the activity of the corresponding vestibular nerve fibres increases or decreases~\cite{Cullen:2019}. Figure~\ref{fig:semicircula-canal} illustrates this mechanism for rotational head movement.
+Depending on the direction of deflection, the activity of the corresponding vestibular nerve fibers increases or decreases~\cite{Cullen:2019}. Figure~\ref{fig:semicircula-canal} illustrates this mechanism for rotational head movement.
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=0.8\textwidth]{figures/Semi_circula_canal_Yang2023.png}
-	\caption{Semicircula organ~\cite{Lu:2022}.}
+	\caption{Semicircular organ~\cite{Lu:2022}.}
 	\label{fig:semicircula-canal}
 \end{figure}
 
@@ -34,6 +34,25 @@ The principles and different approaches used in the development of MCAs are pres
 
 \subsection{Motion cueing algorithms}
 \label{subsec:MCA's}
+
+Motion cueing algorithms (MCAs) are used to calculate motion references for a simulator platform based on the motion information of a simulated vehicle.
+Their purpose is to reproduce selected motion sensations experienced during real driving while respecting the physical limitations of the platform.
+Classical motion cueing algorithms are the Classical Washout Algorithm, Compensation Motion Cueing Algorithm and the Ideal Motion Cueing Algorithm~\cite{Kraft:2021}.
+
+Over the years, these motion cueing algorithms have been modified and further developed to address specific requirements of driving simulators.
+For example, Kraft et al. in~\cite{Kraft:2021} modified the ideal motion cueing algorithm by replacing its low-pass filter and rotation rate limit with limits on rotational velocity and acceleration.
+The resulting algorithm is referred to as the threshold-based motion cueing algorithm (TBMCA), as it allows human perception thresholds to be directly incorporated into the parameterisation of the algorithm.
+For the present work, particular attention is given to the Optimal Motion Cueing Algorithm adapted by Zhang~\cite{Zhang:2020} at the Chair
+of Dynamics and Control for the operation of a 3-DOF MCP.
+Its underlying principle and implementation are presented in~\ref{subsubsec:MCA_ude}.
+
+\subsubsection{MCA interface for 3DOF MCP}
+\label{subsubsec:MCA_ude}
+
+This MCA is based on the optimal motion cueing algorithm proposed by Chang~\cite{Chang:2009}. Zhang selected and adapted this algorithm for the 3-DOF motion platform, which provides rotational motion in roll, pitch, and yaw~\cite{Zhang:2020}.\\
+\textbf{. . .}
+
+
 
 
 
