@@ -74,6 +74,18 @@ The following subsections present and evaluate these approaches to identify the 
 \subsection{MCA communication interfaces}
 \label{subsec:API's}
 
+
+\subsection{Sim Racing Studio (SRS)}
+\label{subsubsec:srs}
+Sim Racing Studio (SRS) is commercial motion simulation software used for racing and flight simulators. It connects simulation telemetry with supported motion platforms and provides an interface for controlling their movement.
+
+SRS receives telemetry directly from supported games or through its external API. It processes the received data to generate motion output for the platform. In addition to physical motion control, SRS also supports VR motion compensation, which adjusts the reported position of a VR headset to compensate for platform movement before the image is rendered \cite{SRS_OpenXR}.
+
+For external software integration, SRS provides a UDP-based API that allows applications to send motion-related telemetry \cite{SRS_API}. This enables external applications to provide motion data without requiring SRS to obtain it directly from a supported simulation. SRS then handles the motion output and communication with the supported hardware.
+
+In the MCP project, SRS acts as the motion-platform software interface rather than as the motion cueing algorithm itself. The Motion Cueing Algorithm (MCA) calculates the desired platform orientation, represented by Roll, Pitch and Yaw (RPY). ROS 2 and a UDP bridge are intended to transmit these values to SRS. However, the relationship between the received RPY values and the resulting platform movement must be verified during integration testing.
+
+
 \subsubsection{SimTools}
 \label{subsubsec:SimTools}
 
