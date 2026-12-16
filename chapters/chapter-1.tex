@@ -65,9 +65,19 @@ The original implementation used Simulink Coder to generate the C++ code for the
 As the driver accelerates, brakes or turns, SCANeR Studio supplies the module with vehicle motion data at $100\,\mathrm{Hz}$ through seven export channels. 
 These channels carry the longitudinal and lateral accelerations, the angular velocities about all three axes, and the vehicle's roll and pitch angles. 
 From these signals, the MCA determines how far the seat should tilt and turn.
-The module writes the resulting target angles for roll, pitch and yaw to a memory-mapped file called \texttt{SRSMotionInterface}. 
 
+The resulting roll, pitch and yaw commands are then transmitted to the platform's control system through a suitable communication interface.
+In the context of this project, three different approaches are considered to establish communication between ROS~2 and the MCP. The first two rely
+on the interfaces provided by SimTools and Sim Racing Studio (SRS), respectively, while the third combines micro-ROS with the SMC3 motorcontrol firmware. 
+The following subsections present and evaluate these approaches to identify the most suitable solution for integrating the MCP into the ROS~2 environment.
 
+\subsection{MCA communication interfaces}
+\label{subsec:API's}
+
+\subsubsection{SimTools}
+\label{subsubsec:SimTools}
+
+\textbf{. . .}
 
 \subsection{OpenXR}
 \label{subsec:openxr-optional-vr-interface}
