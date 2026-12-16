@@ -79,6 +79,44 @@ The following subsections present and evaluate these approaches to identify the 
 
 \textbf{. . .}
 
+\subsection{ROS 2 as a Communication and Integration Framework}
+\label{subsec:ros2-communication-integration-framework}
+
+ROS~2 (Robot Operating System~2) is an open-source software framework for developing robotic applications.
+It provides libraries and tools that allow different software components to communicate and work together in a modular system.
+Despite its name, ROS~2 is not an operating system itself, but a software platform that supports the development and integration of distributed applications~\cite{ROS2Brochure:2025}.
+
+A ROS~2 application consists of nodes that perform individual tasks and exchange data through communication interfaces.
+For continuously updated data, ROS~2 uses a publish--subscribe model based on topics.
+A publisher sends messages to a topic, while one or more subscribers receive these messages.
+This allows different components to exchange information without requiring a direct connection between them~\cite{ROS2PubSub:2026}.
+
+ROS~2 uses the ROS Middleware Interface (RMW) to separate its communication interfaces from the underlying middleware implementation.
+Common ROS~2 configurations use Data Distribution Service (DDS) for communication between nodes.
+DDS-based implementations also support configurable Quality of Service (QoS) policies, which define aspects such as message reliability, queue size, and delivery behaviour~\cite{ROS2QoS:2026, ROS2Interfaces:2026}.
+
+In the MCP project, ROS~2 is intended to connect the motion cueing algorithm (MCA) with the external motion simulation software.
+The MCA can publish motion data, such as Roll, Pitch, and Yaw, through a ROS~2 topic.
+A separate UDP bridge node then subscribes to this topic and converts the received values into the packet format required by the SRS UDP API.
+SRS receives these packets through its external UDP interface.
+Figure~\ref{fig:mcp-ros2-openxr-architecture} illustrates this motion-control data path alongside the optional future VR rendering path.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.85\textwidth]{figures/MCP_ROS2_OpenXR_Architecture.png}
+	\caption{System communication architecture of the Motion-Cueing Platform (MCP) with ROS~2 and optional OpenXR VR integration.}
+	\label{fig:mcp-ros2-openxr-architecture}
+\end{figure}
+This bridge is required because ROS~2 topics and the SRS UDP API use different communication interfaces.
+ROS~2 provides communication between software nodes, while the UDP bridge handles the data transfer to the external SRS application.
+Before integration, the mapping of motion axes, coordinate conventions, and units must be checked.
+Communication frequency, latency, and packet loss should also be evaluated to determine whether the interface is suitable for the motion platform.
+
+In the current project, ROS~2 therefore serves as the communication layer between the software components.
+It does not perform the motion cueing calculations or directly control the platform hardware.
+The compatibility and performance of the complete communication chain must be verified through integration testing.
+
+
 \subsection{OpenXR}
 \label{subsec:openxr-optional-vr-interface}
 
@@ -91,8 +129,9 @@ For an Unreal Engine application, this includes enabling the OpenXR plugin and i
 At the software level, an XR application communicates with an OpenXR runtime through the OpenXR loader. The application uses OpenXR to obtain headset and controller poses, update the virtual scene, and submit rendered views. 
 The runtime manages the connection to the XR device and presents the views to the user~\cite{khronos:2026}. 
 
-In a VR-based driving simulator, OpenXR would enable the simulation software to use the headset's tracked head pose and present the virtual scene from the user's viewpoint~\cite{khronos:2026}. 
-At the same time, the motion cueing algorithm (MCA) processes vehicle motion data to calculate commands for the motion platform ~\cite{Chang:2009,Zhang:2020}. 
-The headset and the platform therefore provide complementary visual and physical cues associated with the same simulated vehicle motion. 
-Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant to the motion perceived by the user~\cite{Cullen:2019}. 
+In a VR-based driving simulator, OpenXR would enable the simulation software to use the headset's tracked head pose and present the virtual scene from the user's viewpoint~\cite{khronos:2026}.
+At the same time, the motion cueing algorithm (MCA) processes vehicle motion data to calculate commands for the motion platform~\cite{Chang:2009,Zhang:2020}.
+The headset and the platform therefore provide complementary visual and physical cues associated with the same simulated vehicle motion.
+Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant to the motion perceived by the user~\cite{Cullen:2019}.
 In a future extension, tracked head pose could also be provided as an additional input to an MCA designed to account for the driver's head movement.
+As illustrated on the right-hand side of Figure~\ref{fig:mcp-ros2-openxr-architecture}, OpenXR is not part of the core motion-control path and is only considered as a future optional extension for visual rendering.
