@@ -84,32 +84,5 @@ The runtime manages the connection to the XR device and presents the views to th
 In a VR-based driving simulator, OpenXR would enable the simulation software to use the headset's tracked head pose and present the virtual scene from the user's viewpoint~\cite{khronos:2026}. 
 At the same time, the motion cueing algorithm (MCA) processes vehicle motion data to calculate commands for the motion platform ~\cite{Chang:2009,Zhang:2020}. 
 The headset and the platform therefore provide complementary visual and physical cues associated with the same simulated vehicle motion. 
-Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant
-to the motion perceived by the user~\cite{Cullen:2019}. 
+Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant to the motion perceived by the user~\cite{Cullen:2019}. 
 In a future extension, tracked head pose could also be provided as an additional input to an MCA designed to account for the driver's head movement.
-
-
-
-%% Commented your text and proposed an alternative. Tell me what you think about it. 
- 
-%OpenXR is an open and royalty-free API standard developed by the Khronos Group.
-%It defines a common interface between the XR application and the XR runtime, so that the application can access device tracking, input, and display-related functions without depending on vendor-specific interfaces~\cite{khronos:2026}.
-%Its purpose is therefore not to provide simulation or motion-control functions, but to make a VR application more portable across compatible XR runtimes and hardware.
-
-%As described in Section~\ref{subsec:Human motion perception}, self-motion perception relies on the integration of vestibular, visual, and proprioceptive information~\cite{Cullen:2019}.
-%OpenXR itself does not model this perceptual process and does not generate vestibular or proprioceptive cues.
-%Its relevance to human perception is therefore indirect: it provides the interface for displaying the virtual scene and for using head-tracking data to update the virtual camera.
-%The resulting visual motion cue should be consistent with the physical motion cue provided by the motion platform.
-%Otherwise, the realism may be reduced and discomfort may occur.
-%Thus, the VR path is not only a rendering issue, but also a perception-related timing issue, although OpenXR frame synchronization alone does not guarantee an end-to-end synchronization among the visual, vestibular, and motion-platform cues.
-
-%For the Motion Cueing Algorithm (MCA) and the Motion-Cueing Platform (MCP), OpenXR does not replace the MCA, provide vehicle dynamics calculations, implement ROS 2 communication, or directly control the motion platform through the SRS UDP API.
-%It can only add a parallel visual channel.
-%In the MCP system, it would therefore be an optional visualization layer rather than a core part of the motion-control pipeline~\cite{khronos:2026, EpicGames:2026, Carla:2026}.
-
-%In the current project, OpenXR is not implemented.
-%Its role is only a possible future interface for optional VR visualization.
-%One possible approach is to integrate the OpenXR plugin into the Unreal Engine project used by CARLA, so that the rendered scene can be displayed on a compatible HMD.
-%This requires the plugin, XR runtime, and compatible hardware to be configured, and the compatibility with the specific CARLA and Unreal Engine versions must be verified~\cite{EpicGames:2026, Carla:2026}.
-%If head-tracking data is required by other system components, an additional ROS 2 bridge would also be necessary.
-%At the current stage, OpenXR is therefore regarded as an optional future extension, not as a core component of the motion-control pipeline.
