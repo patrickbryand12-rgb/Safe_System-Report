@@ -49,10 +49,23 @@ Its underlying principle and implementation are presented in~\ref{subsubsec:MCA_
 \subsubsection{MCA interface for 3DOF MCP}
 \label{subsubsec:MCA_ude}
 
-This MCA is based on the optimal motion cueing algorithm proposed by Chang~\cite{Chang:2009}. Zhang selected and adapted this algorithm for the 3-DOF motion platform, which provides rotational motion in roll, pitch, and yaw~\cite{Zhang:2020}.\\
-\textbf{. . .}
+This MCA is based on the optimal motion cueing algorithm proposed by Chang~\cite{Chang:2009}. Zhang selected and adapted this algorithm for the 3-DOF motion platform, which provides rotational motion in roll, pitch, and yaw~\cite{Zhang:2020}.
+The optimal motion cueing algorithm (MCA) of Chang et~al.~\cite{Chang:2009} combines washout filtering with real-time optimization. 
+At each time step, it determines the platform's roll, pitch and yaw angles by minimizing a weighted sum of squared errors between the desired and
+reproduced motion cues, subject to limits on angular displacement and velocity. 
+Through tilt coordination, pitch also conveys sustained longitudinal acceleration (surge) and roll conveys sustained lateral acceleration (sway). This method was selected for the 3DOF platform because it conveys all five motion components using only three rotational degrees of freedom. 
+Its explicit equations also facilitated real-time implementation. 
+Zhang integrated the vehicle's roll and pitch rates to obtain reference angles and added a reset function to limit drift. 
+Lu~\cite{Lu:2022} traced unwanted oscillations to this reset function and replaced the integrated references with the vehicle's roll and pitch angles supplied directly by SCANeR Studio. 
+The revised MCA retains the vehicle's yaw rate as an input. 
+In two rounds of driving tests, Lu refined and evaluated the pitch and yaw gains and filter settings to improve responsiveness during acceleration, braking and cornering.
 
-
+The MCA runs in a C++ module within SCANeR Studio~1.9. 
+The original implementation used Simulink Coder to generate the C++ code for the filters and integrators. 
+As the driver accelerates, brakes or turns, SCANeR Studio supplies the module with vehicle motion data at $100\,\mathrm{Hz}$ through seven export channels. 
+These channels carry the longitudinal and lateral accelerations, the angular velocities about all three axes, and the vehicle's roll and pitch angles. 
+From these signals, the MCA determines how far the seat should tilt and turn.
+The module writes the resulting target angles for roll, pitch and yaw to a memory-mapped file called \texttt{SRSMotionInterface}. 
 
 
 
