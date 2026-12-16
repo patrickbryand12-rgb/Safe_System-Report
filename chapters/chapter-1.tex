@@ -77,9 +77,18 @@ The following subsections present and evaluate these approaches to identify the 
 \subsubsection{SimTools}
 \label{subsubsec:SimTools}
 
-\textbf{. . .}
+SimTools is motion-simulation software that connects supported games with motion platforms. It uses game-specific plugins to obtain telemetry from each game in real time. Depending on the game and its plugin, this telemetry may include vehicle speed, acceleration, direction, and other motion-related data. SimTools processes the data and sends the resulting motion output to the platform through a hardware interface plugin.
 
+SimTools communicate with the MCP through a serial connection. In the control box of the MCP, an Arduino board is programmed with a servo motor controler firmware which has the PID controlers of the individual motors. SimTools therefore sends simulation motion controller for 3 motors commands to drive the MCP motors to their intended positions.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/SimTools_zhang2020.png}
+	\caption{SimTools work flow~\cite{Zhang:2020}.}
+	\label{fig:SimTools_Workflow}
+\end{figure}
 \subsection{ROS 2}
+
 \label{subsec:ros2-communication-integration-framework}
 
 ROS~2 (Robot Operating System~2) is an open-source software framework for developing robotic applications.
