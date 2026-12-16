@@ -91,40 +91,20 @@ SimTools communicate with the MCP through a serial connection. In the control bo
 
 \label{subsec:ros2-communication-integration-framework}
 
-ROS~2 (Robot Operating System~2) is an open-source software framework for developing robotic applications.
-It provides libraries and tools that allow different software components to communicate and work together in a modular system.
-Despite its name, ROS~2 is not an operating system itself, but a software platform that supports the development and integration of distributed applications~\cite{ROS2Brochure:2025}.
+ROS~2 (Robot Operating System~2) is an open-source software framework for developing distributed and modular robotic applications.
+Although the name contains ``operating system'', ROS~2 is not an operating system itself.
+It provides libraries, tools, and communication mechanisms that allow independent software components to exchange data and work together within a common architecture~\cite{ROS2Brochure:2025}.
 
-A ROS~2 application consists of nodes that perform individual tasks and exchange data through communication interfaces.
-For continuously updated data, ROS~2 uses a publish--subscribe model based on topics.
-A publisher sends messages to a topic, while one or more subscribers receive these messages.
-This allows different components to exchange information without requiring a direct connection between them~\cite{ROS2PubSub:2026}.
+A central concept of ROS~2 is its node-based architecture.
+A node represents an individual computational unit responsible for a specific task.
+Different nodes communicate through topics, services, and actions.
+For continuously updated data such as sensor measurements, system states, and motion-related information, ROS~2 mainly uses a publish--subscribe model based on topics~\cite{ROS2PubSub:2026}.
 
-ROS~2 uses the ROS Middleware Interface (RMW) to separate its communication interfaces from the underlying middleware implementation.
-Common ROS~2 configurations use Data Distribution Service (DDS) for communication between nodes.
-DDS-based implementations also support configurable Quality of Service (QoS) policies, which define aspects such as message reliability, queue size, and delivery behaviour~\cite{ROS2QoS:2026, ROS2Interfaces:2026}.
-
-In the MCP project, ROS~2 is intended to connect the motion cueing algorithm (MCA) with the external motion simulation software.
-The MCA can publish motion data, such as Roll, Pitch, and Yaw, through a ROS~2 topic.
-A separate UDP bridge node then subscribes to this topic and converts the received values into the packet format required by the SRS UDP API.
-SRS receives these packets through its external UDP interface.
-Figure~\ref{fig:mcp-ros2-openxr-architecture} illustrates this motion-control data path alongside the optional future VR rendering path.
-
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=0.85\textwidth]{figures/MCP_ROS2_OpenXR_Architecture.png}
-	\caption{System communication architecture of the Motion-Cueing Platform (MCP) with ROS~2 and optional OpenXR VR integration.}
-	\label{fig:mcp-ros2-openxr-architecture}
-\end{figure}
-This bridge is required because ROS~2 topics and the SRS UDP API use different communication interfaces.
-ROS~2 provides communication between software nodes, while the UDP bridge handles the data transfer to the external SRS application.
-Before integration, the mapping of motion axes, coordinate conventions, and units must be checked.
-Communication frequency, latency, and packet loss should also be evaluated to determine whether the interface is suitable for the motion platform.
-
-In the current project, ROS~2 therefore serves as the communication layer between the software components.
-It does not perform the motion cueing calculations or directly control the platform hardware.
-The compatibility and performance of the complete communication chain must be verified through integration testing.
-
+The communication architecture is separated from the underlying middleware by the ROS Middleware Interface (RMW).
+Data Distribution Service (DDS) is commonly used as the middleware, and it supports configurable Quality of Service (QoS) policies such as reliability and message delivery behaviour~\cite{ROS2QoS:2026, ROS2Interfaces:2026}.
+In the context of the MCP system, ROS~2 is therefore considered as a modular communication and integration framework.
+It is intended to connect the motion cueing algorithm with the external motion simulation interface, while the actual motion cueing calculations and platform control remain in their respective components.
+The detailed node structure and interface design are described in the system architecture section.
 
 \subsection{OpenXR}
 \label{subsec:openxr-optional-vr-interface}
@@ -143,4 +123,3 @@ At the same time, the motion cueing algorithm (MCA) processes vehicle motion dat
 The headset and the platform therefore provide complementary visual and physical cues associated with the same simulated vehicle motion.
 Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant to the motion perceived by the user~\cite{Cullen:2019}.
 In a future extension, tracked head pose could also be provided as an additional input to an MCA designed to account for the driver's head movement.
-As illustrated on the right-hand side of Figure~\ref{fig:mcp-ros2-openxr-architecture}, OpenXR is not part of the core motion-control path and is only considered as a future optional extension for visual rendering.
