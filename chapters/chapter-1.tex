@@ -5,6 +5,24 @@
 \label{sec:state-of-the-art}
 
 % Write this section here. Use one sentence per source line.
+\subsection{ROS 2}
+\label{subsec:ros2-communication-integration-framework}
+
+ROS~2 (Robot Operating System~2) is an open-source software framework for developing distributed and modular robotic applications.
+Although the name contains ``operating system'', ROS~2 is not an operating system itself.
+It provides libraries, tools, and communication mechanisms that allow independent software components to exchange data and work together within a common architecture~\cite{ROS2Brochure:2025}.
+
+A central concept of ROS~2 is its node-based architecture.
+A node represents an individual computational unit responsible for a specific task.
+Different nodes communicate through topics, services, and actions.
+For continuously updated data such as sensor measurements, system states, and motion-related information, ROS~2 mainly uses a publish--subscribe model based on topics~\cite{ROS2PubSub:2026}.
+
+The communication architecture is separated from the underlying middleware by the ROS Middleware Interface (RMW).
+Data Distribution Service (DDS) is commonly used as the middleware, and it supports configurable Quality of Service (QoS) policies such as reliability and message delivery behaviour~\cite{ROS2QoS:2026, ROS2Interfaces:2026}.
+In the context of the MCP system, ROS~2 is therefore considered as a modular communication and integration framework.
+It is intended to connect the motion cueing algorithm with the external motion simulation interface, while the actual motion cueing calculations and platform control remain in their respective components.
+The detailed node structure and interface design are described in the system architecture section.
+
 \subsection{Human motion perception}
 \label{subsec:Human motion perception}
 
@@ -100,38 +118,6 @@ SimTools communicate with the MCP through a serial connection. In the control bo
 	\label{fig:SimTools_Workflow}
 \end{figure}
 
-\subsection{ROS 2}
-\label{subsec:ros2-communication-integration-framework}
 
-ROS~2 (Robot Operating System~2) is an open-source software framework for developing distributed and modular robotic applications.
-Although the name contains ``operating system'', ROS~2 is not an operating system itself.
-It provides libraries, tools, and communication mechanisms that allow independent software components to exchange data and work together within a common architecture~\cite{ROS2Brochure:2025}.
 
-A central concept of ROS~2 is its node-based architecture.
-A node represents an individual computational unit responsible for a specific task.
-Different nodes communicate through topics, services, and actions.
-For continuously updated data such as sensor measurements, system states, and motion-related information, ROS~2 mainly uses a publish--subscribe model based on topics~\cite{ROS2PubSub:2026}.
 
-The communication architecture is separated from the underlying middleware by the ROS Middleware Interface (RMW).
-Data Distribution Service (DDS) is commonly used as the middleware, and it supports configurable Quality of Service (QoS) policies such as reliability and message delivery behaviour~\cite{ROS2QoS:2026, ROS2Interfaces:2026}.
-In the context of the MCP system, ROS~2 is therefore considered as a modular communication and integration framework.
-It is intended to connect the motion cueing algorithm with the external motion simulation interface, while the actual motion cueing calculations and platform control remain in their respective components.
-The detailed node structure and interface design are described in the system architecture section.
-
-\subsection{OpenXR}
-\label{subsec:openxr-optional-vr-interface}
-
-OpenXR is an open, royalty-free standard developed by the Khronos Group. It provides a common interface through which virtual and augmented reality applications can communicate with XR devices and software runtimes. 
-This interface gives applications access to functions such as headset tracking, controller input, and display output~\cite{khronos:2026}.
-
-The OpenXR loader is available for Windows, Linux, macOS, and Android~\cite{khronos:2026}. However, running an OpenXR application also requires a compatible runtime for the chosen operating system and headset. 
-For an Unreal Engine application, this includes enabling the OpenXR plugin and installing and selecting a runtime that supports the target device~\cite{EpicGames:2026}.
-
-At the software level, an XR application communicates with an OpenXR runtime through the OpenXR loader. The application uses OpenXR to obtain headset and controller poses, update the virtual scene, and submit rendered views. 
-The runtime manages the connection to the XR device and presents the views to the user~\cite{khronos:2026}. 
-
-In a VR-based driving simulator, OpenXR would enable the simulation software to use the headset's tracked head pose and present the virtual scene from the user's viewpoint~\cite{khronos:2026}.
-At the same time, the motion cueing algorithm (MCA) processes vehicle motion data to calculate commands for the motion platform~\cite{Chang:2009,Zhang:2020}.
-The headset and the platform therefore provide complementary visual and physical cues associated with the same simulated vehicle motion.
-Since self-motion perception combines visual, vestibular, and proprioceptive information, coordinating these cues is relevant to the motion perceived by the user~\cite{Cullen:2019}.
-In a future extension, tracked head pose could also be provided as an additional input to an MCA designed to account for the driver's head movement.
